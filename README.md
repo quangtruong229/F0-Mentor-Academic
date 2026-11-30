@@ -1,5 +1,31 @@
 # F0-Mentor · STT 14
 
+## Bắt đầu dành cho giảng viên
+
+F0-Mentor là đồ án STT 14 hỗ trợ đọc dữ liệu và giải thích trạng thái kỹ thuật bằng bằng chứng cùng ngày. Bản Academic Full chạy ngoại tuyến với dữ liệu thị trường đã đóng gói và AI Mentor xử lý tại máy.
+
+1. Đăng nhập GitHub bằng tài khoản được cấp quyền đọc. Mở [Private Release bàn giao](https://github.com/quangtruong229/F0-Mentor-Academic/releases/tag/academic-complete-2026-11-30-v1) và tải **F0-Mentor-Complete-Submission.zip**.
+2. Cài **Python 3.12** trên Windows. Giải nén ZIP một lần bằng **Extract All**. Giữ các thư mục con cạnh hai tệp BAT.
+3. Chạy **START_ACADEMIC.bat**. Lần đầu cần Internet để cài thư viện. Các lần sau dùng lại môi trường đã cài. Trình duyệt mở địa chỉ loopback được in trong cửa sổ chạy, ưu tiên **http://127.0.0.1:8502**.
+4. Chạy **RUN_VERIFICATION.bat** để tính lại bộ ca Synthetic. Kết quả và số PASS/FAIL xuất vào **Verification-Results/CALCULATION_VALIDATION.csv**.
+5. Dừng ứng dụng bằng **Ctrl+C** trong cửa sổ chạy. Chạy lại **START_ACADEMIC.bat** để mở lại.
+
+### Bốn chức năng chính
+
+| Màn hình | Gợi ý trải nghiệm |
+|---|---|
+| Tổng quan thị trường | Chọn ngày 19/11/2026 để xem tổng quan tái dựng, thử ba mức độ nhạy và rê chuột trên tám KPI. Ngày 01/02/2021 cho thấy giới hạn warm-up. |
+| Phân tích cổ phiếu | Chọn FPT hoặc HPG. Ở ngày mới nhất, LAST_KNOWN là tick SSI lưu gần nhất, ghi ngày, giờ và nguồn. Mở Phát lại tick, chọn một phiên của FPT/HPG. Replay thực có nhãn REPLAY. Với mã thiếu tick, xem giá đóng cửa phiên gần nhất nếu có. |
+| So sánh cổ phiếu | Chọn FPT và thêm HPG hoặc ACB để đối chiếu cùng phiên. |
+| AI Mentor | Hỏi “Xu hướng cổ phiếu đang chọn là gì?” hoặc “RSI và MACD của FPT ở phiên này khác nhau thế nào?”. Mentor giải thích bằng bằng chứng hiện có và không đưa khuyến nghị mua/bán. |
+
+**Historical Coverage.** Màn hình ghi ngày snapshot và ngày đánh giá. Kết quả nền tái dựng từ quan sát đến ngày đã chọn, tách khỏi phiên EOD đã công bố. Khoảng thiếu được giữ nguyên. Mỗi chỉ báo dùng mẫu đủ điều kiện riêng. SSI Summary chưa xác minh cơ sở giá thực thi; ABT có cảnh báo riêng cho bản ghi hiệu chỉnh. Thống kê ở mục **Phương pháp và kiểm chứng** mô tả mẫu nghiên cứu.
+
+**Các chế độ.** Academic Full Offline dùng snapshot và tick đã lưu, không cần tài khoản dịch vụ hoặc credentials khi chạy. Academic Synthetic dùng dữ liệu mô phỏng tách riêng. Academic Online yêu cầu đăng nhập được cấp quyền và nghiệm thu hạ tầng. Personal dùng dữ liệu vận hành riêng của chủ dự án.
+
+
+
+
 F0-Mentor hỗ trợ nhà đầu tư mới đọc trạng thái kỹ thuật trung hạn và hiểu giới hạn của bằng chứng. Ứng dụng có bốn tab gồm Tổng quan thị trường, Phân tích cổ phiếu, So sánh cổ phiếu cùng phiên và AI Mentor. Mentor giải thích bằng chứng, chỉ báo và khái niệm tài chính. Quyết định giao dịch thuộc về người dùng.
 
 Giao diện Streamlit và biểu đồ Plotly dùng chung Financial Engine V4.1, bộ kiểm định dữ liệu và cơ sở kiến thức V1.2. Ở chế độ Personal, SSI FastConnect V3 DATA cung cấp dữ liệu qua pipeline staging, kiểm định và công bố EOD. Luồng giá trong phiên có trạng thái và thời điểm riêng.
