@@ -1,14 +1,21 @@
 # F0-Mentor · STT 14
 
-## Bắt đầu dành cho giảng viên
+## GIẢNG VIÊN — TẢI VÀ TRẢI NGHIỆM SẢN PHẨM
 
-F0-Mentor là đồ án STT 14 hỗ trợ đọc dữ liệu và giải thích trạng thái kỹ thuật bằng bằng chứng cùng ngày. Bản Academic Full chạy ngoại tuyến với dữ liệu thị trường đã đóng gói và AI Mentor xử lý tại máy.
+F0-Mentor là đồ án STT 14 giúp đọc dữ liệu và giải thích trạng thái kỹ thuật cùng phiên. Giảng viên có thể tải bản Academic Full trực tiếp và chạy trên Windows.
 
-1. Đăng nhập GitHub bằng tài khoản được cấp quyền đọc. Mở [Private Release bàn giao](https://github.com/quangtruong229/F0-Mentor-Academic/releases/tag/academic-complete-2026-11-30-v1) và tải **F0-Mentor-Complete-Submission.zip**.
-2. Cài **Python 3.12** trên Windows. Giải nén ZIP một lần bằng **Extract All**. Giữ các thư mục con cạnh hai tệp BAT.
-3. Chạy **START_ACADEMIC.bat**. Lần đầu cần Internet để cài thư viện. Các lần sau dùng lại môi trường đã cài. Trình duyệt mở địa chỉ loopback được in trong cửa sổ chạy, ưu tiên **http://127.0.0.1:8502**.
-4. Chạy **RUN_VERIFICATION.bat** để tính lại bộ ca Synthetic. Kết quả và số PASS/FAIL xuất vào **Verification-Results/CALCULATION_VALIDATION.csv**.
-5. Dừng ứng dụng bằng **Ctrl+C** trong cửa sổ chạy. Chạy lại **START_ACADEMIC.bat** để mở lại.
+1. Cài **Python 3.12**.
+2. Tải [**F0-Mentor-Complete-Submission.zip**](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-complete-2026-11-30-v1/F0-Mentor-Complete-Submission.zip).
+3. Giải nén toàn bộ ZIP một lần và giữ nguyên các thư mục cạnh hai tệp BAT.
+4. Nhấp đúp **START_ACADEMIC.bat**. Trình duyệt sẽ mở Dashboard cục bộ.
+5. Trải nghiệm bốn tab. Thử Tổng quan ngày **19/11/2026**, chọn **FPT** hoặc **HPG** để xem Replay, so sánh cùng phiên và đặt câu hỏi cho AI Mentor.
+6. Nhấp đúp **RUN_VERIFICATION.bat** để kiểm chứng công thức. Kết quả nằm trong **Verification-Results/CALCULATION_VALIDATION.csv**.
+
+Internet cần để tải ZIP và cài dependencies lần đầu. Sau khi cài, ứng dụng và bộ kiểm chứng chạy offline. Giảng viên không cần đăng nhập GitHub, SSI API key, Terminal, VS Code hoặc Streamlit Community Cloud. Dừng ứng dụng bằng **Ctrl+C** trong cửa sổ chạy, rồi mở lại **START_ACADEMIC.bat** khi cần.
+
+Snapshot chốt ngày **30/11/2026**. LAST_KNOWN hiển thị giá giao dịch đã lưu cho mã có tick. Replay giữ timestamp gốc và mang nhãn REPLAY. Các mã chưa có tick dùng giá đóng cửa EOD nếu có; nhãn của giá vẫn là EOD. SSI Summary chưa xác minh cơ sở giá thực thi. AI Mentor giải thích dữ liệu trong snapshot và không đưa khuyến nghị mua/bán.
+
+[Xem các ZIP thành phần và SHA-256](https://github.com/quangtruong229/F0-Mentor-Academic/releases/tag/academic-complete-2026-11-30-v1)
 
 ### Bốn chức năng chính
 
@@ -65,7 +72,7 @@ Lịch kiểm phiên EOD hiện có phạm vi năm 2026. Vận hành năm tiếp
 
 ## Streamlit Community Cloud
 
-Sau khi duyệt quyền phân phối, đưa cây source sạch lên GitHub private và cấp quyền cho người cần truy cập. Trong Streamlit Community Cloud chọn repository, branch, entrypoint `streamlit_academic.py` và Python 3.12 trong Advanced settings. Giữ Secrets trống. Sau khi deploy, xác nhận nhãn mô phỏng và bốn tab trước khi chia sẻ đường dẫn cho giảng viên.
+Academic Online là chế độ riêng, dùng entrypoint streamlit_academic_online.py, OIDC và quyền truy cập do chủ dự án quản lý. Lưu mọi cấu hình bí mật tại máy chủ. Quy trình tải và chạy Academic Full ở đầu README dùng bản offline đã bàn giao.
 
 Kiểm thử Academic trực tiếp bằng `python -m streamlit run streamlit_academic.py`. Entrypoint này luôn chạy Academic trong tiến trình riêng, dùng fixture tạm dùng chung giữa các session và giữ các thiết lập giao diện riêng theo session. Lệnh Personal tiếp tục dùng launcher ở trên.
 
