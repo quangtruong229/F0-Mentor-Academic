@@ -1,0 +1,39 @@
+<!-- Streamlit 1.67.0 native theme menu. Only the server's fixed Dark/Light choice is interpolated. -->
+<i hidden data-fm-theme="__MODE__"></i>
+<script>
+(() => {
+  const mode = "__MODE__";
+  const root = document.documentElement;
+  if (root.dataset.fmNativeTheme === mode) return;
+  let opened = false;
+  let focus = null;
+  const finish = (menu) => {
+    if (opened && menu?.getAttribute("aria-expanded") === "true") menu.click();
+    delete root.dataset.fmThemeSyncing;
+    if (opened && focus?.isConnected) focus.focus({preventScroll: true});
+  };
+  const apply = () => {
+    const menu = document.querySelector('[data-testid="stMainMenuButton"]');
+    if (!menu) return false;
+    if (menu.getAttribute("aria-expanded") !== "true") {
+      focus = document.activeElement;
+      opened = true;
+      root.dataset.fmThemeSyncing = "true";
+      menu.click();
+      return false;
+    }
+    const item = document.querySelector('[data-testid="stMainMenuItem-theme-' + mode + '"]');
+    if (!item) return false;
+    if (item.getAttribute("aria-checked") !== "true") item.click();
+    root.dataset.fmNativeTheme = mode;
+    requestAnimationFrame(() => finish(menu));
+    return true;
+  };
+  if (apply()) return;
+  const timer = setInterval(() => { if (apply()) clearInterval(timer); }, 40);
+  setTimeout(() => {
+    clearInterval(timer);
+    if (root.dataset.fmThemeSyncing) finish(document.querySelector('[data-testid="stMainMenuButton"]'));
+  }, 2500);
+})();
+</script>

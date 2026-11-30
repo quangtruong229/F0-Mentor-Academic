@@ -1,0 +1,1527 @@
+{
+  "revision": "f0-kb-v1.2",
+  "modules": {
+    "KB01": "Tổng quan thị trường",
+    "KB02": "Nghiệp vụ và thanh khoản",
+    "KB03": "Nguyên lý phân tích kỹ thuật",
+    "KB04": "Xu hướng và vùng giá",
+    "KB05": "Trung bình và xu hướng",
+    "KB06": "Động lượng",
+    "KB07": "Khối lượng",
+    "KB08": "Biến động",
+    "KB09": "Nến Nhật",
+    "KB10": "Mẫu hình",
+    "KB11": "Độ rộng và tương đối",
+    "KB12": "Tổng hợp và giới hạn"
+  },
+  "sources": {
+    "F0_ENGINE": {
+      "title": "F0-Mentor · technical_indicators_v2, final_analysis và refined_analysis",
+      "rights": "PROJECT_INTERNAL_IMPLEMENTATION"
+    },
+    "F0_SOURCE_CONTRACT": {
+      "title": "F0-Mentor · hợp đồng nguồn và giới hạn dữ liệu",
+      "rights": "PROJECT_AUTHORING"
+    },
+    "F0_EDITORIAL": {
+      "title": "F0-Mentor · kiến thức nền do dự án biên soạn",
+      "rights": "PROJECT_ORIGINAL_DISTRIBUTABLE"
+    }
+  },
+  "records": [
+    {
+      "knowledge_id": "KBV1:MARKET",
+      "module_id": "KB01",
+      "concept_id": "MARKET",
+      "title_vi": "Thị trường chứng khoán",
+      "title_en": "Stock market",
+      "aliases": [
+        "thi truong co phieu",
+        "so cap",
+        "thu cap"
+      ],
+      "definition": "Thị trường sơ cấp đưa chứng khoán mới tới nhà đầu tư. Thị trường thứ cấp chuyển nhượng chứng khoán đã phát hành.",
+      "purpose": "Phân biệt huy động vốn với giao dịch thứ cấp.",
+      "limitations": "Giá và khả năng giao dịch thay đổi theo thời điểm.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:INDEX",
+      "module_id": "KB01",
+      "concept_id": "INDEX",
+      "title_vi": "Chỉ số thị trường",
+      "title_en": "Market index",
+      "aliases": [
+        "chi so",
+        "chi so chung",
+        "vnindex",
+        "vn30",
+        "index return"
+      ],
+      "definition": "Chỉ số tóm tắt biến động của một rổ theo trọng số xác định.",
+      "purpose": "Đặt diễn biến cổ phiếu vào bối cảnh.",
+      "limitations": "Vài mã lớn có thể kéo chỉ số dù nhiều mã giảm.",
+      "related_concepts": [
+        "BREADTH"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:MATCHING",
+      "module_id": "KB02",
+      "concept_id": "MATCHING",
+      "title_vi": "Khớp lệnh và thỏa thuận",
+      "title_en": "Order matching",
+      "aliases": [
+        "khop lenh",
+        "thoa thuan",
+        "loai lenh",
+        "thu tu lenh",
+        "gio giao dich",
+        "bien do gia",
+        "bien do tran san"
+      ],
+      "definition": "Khớp lệnh ghép lệnh mua và bán theo cơ chế thị trường. Thỏa thuận là phương thức riêng.",
+      "purpose": "Đọc đúng phạm vi của thống kê khớp lệnh.",
+      "limitations": "Giờ, loại lệnh, ưu tiên và lô phụ thuộc sàn và ngày hiệu lực. Chưa xác minh quy định hiện hành.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "DATE_SENSITIVE_UNVERIFIED",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:LIQUIDITY",
+      "module_id": "KB02",
+      "concept_id": "LIQUIDITY",
+      "title_vi": "Thanh khoản",
+      "title_en": "Liquidity",
+      "aliases": [
+        "thanh khoan",
+        "chuyen thanh tien"
+      ],
+      "definition": "Thanh khoản mô tả khả năng giao dịch với ít tác động giá.",
+      "purpose": "Có thể xem volume, chênh lệch mua bán và độ sâu.",
+      "limitations": "Volume ngày không chứng minh độ sâu hoặc chất lượng khớp.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:ACTIONS",
+      "module_id": "KB02",
+      "concept_id": "ACTIONS",
+      "title_vi": "Sự kiện quyền cổ đông",
+      "title_en": "Corporate actions",
+      "aliases": [
+        "corporate action",
+        "su kien quyen",
+        "quyen co dong",
+        "co tuc",
+        "chia tach"
+      ],
+      "definition": "Chia tách, cổ tức và các quyền có thể thay đổi cách so sánh giá trước và sau sự kiện.",
+      "purpose": "Đọc cơ sở giá và ngày của sự kiện.",
+      "limitations": "Cần thông báo chính thức cho quyền và ngày hiệu lực. Sự kiện không tự giải thích biến động.",
+      "related_concepts": [
+        "ADJUSTED"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:MARGIN",
+      "module_id": "KB02",
+      "concept_id": "MARGIN",
+      "title_vi": "Giao dịch ký quỹ",
+      "title_en": "Margin trading",
+      "aliases": [
+        "margin",
+        "ky quy",
+        "don bay"
+      ],
+      "definition": "Ký quỹ dùng khoản vay để tăng quy mô vị thế, khuếch đại lãi, lỗ và áp lực bổ sung tài sản.",
+      "purpose": "Hiểu đòn bẩy và rủi ro bán tài sản.",
+      "limitations": "Tỷ lệ và cách xử lý phụ thuộc quy định và hợp đồng. Chưa xác minh quy định hiện hành.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "DATE_SENSITIVE_UNVERIFIED",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:TECHNICAL",
+      "module_id": "KB03",
+      "concept_id": "TECHNICAL",
+      "title_vi": "Phân tích kỹ thuật",
+      "title_en": "Technical analysis",
+      "aliases": [
+        "ptkt",
+        "phan tich ky thuat"
+      ],
+      "definition": "Phân tích kỹ thuật mô tả giá, khối lượng và cấu trúc theo khung thời gian.",
+      "purpose": "Đặt giả thuyết có thể đối chiếu.",
+      "limitations": "Mẫu quá khứ không bảo đảm lặp lại.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:DOW",
+      "module_id": "KB03",
+      "concept_id": "DOW",
+      "title_vi": "Lý thuyết Dow",
+      "title_en": "Dow theory",
+      "aliases": [
+        "dow",
+        "ly thuyet dow"
+      ],
+      "definition": "Lý thuyết Dow phân biệt các xu hướng lồng nhau và coi trọng sự xác nhận.",
+      "purpose": "Tách xu hướng chính khỏi dao động ngắn hơn.",
+      "limitations": "Không đồng nhất với bộ phân loại xu hướng F0-Mentor.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:TREND",
+      "module_id": "KB04",
+      "concept_id": "TREND",
+      "title_vi": "Xu hướng",
+      "title_en": "Trend",
+      "aliases": [
+        "xu huong",
+        "huong gia",
+        "uptrend",
+        "downtrend"
+      ],
+      "definition": "Xu hướng mô tả hướng vận động giá trên một khung thời gian.",
+      "purpose": "So sánh ngắn hạn, trung hạn và tuần.",
+      "limitations": "Các khung có thể trái chiều. Chế độ độ nhạy thay đổi phân loại, giữ nguyên giá.",
+      "formula": "Engine kết hợp cấu trúc đỉnh đáy, vị trí so SMA và dịch chuyển SMA chuẩn hóa theo ATR.",
+      "related_concepts": [
+        "MOMENTUM",
+        "RSI",
+        "CANDLE"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:PRICE",
+      "module_id": "KB04",
+      "concept_id": "PRICE",
+      "title_vi": "Quan sát giá",
+      "title_en": "Price action",
+      "aliases": [
+        "price action",
+        "dien bien gia",
+        "gia co phieu",
+        "gia dong cua"
+      ],
+      "definition": "Giá mở, cao, thấp và đóng mô tả khoảng và vị trí giá quan sát.",
+      "purpose": "Đọc hướng, vùng phản ứng và bối cảnh nến.",
+      "limitations": "Giá đóng không thể hiện toàn bộ đường đi trong phiên.",
+      "related_concepts": [
+        "VOLUME",
+        "OBV"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:ZONES",
+      "module_id": "KB04",
+      "concept_id": "ZONES",
+      "title_vi": "Hỗ trợ và kháng cự",
+      "title_en": "Support and resistance",
+      "aliases": [
+        "ho tro",
+        "khang cu",
+        "vung can",
+        "support",
+        "resistance",
+        "trong vung",
+        "ngoai vung",
+        "bien vung",
+        "vung gia"
+      ],
+      "definition": "Hỗ trợ và kháng cự là vùng từng có phản ứng khi giá giảm hoặc tăng tới đó.",
+      "purpose": "Theo dõi phản ứng quanh vùng. Vùng có thể bị xuyên khi lực phía đối diện không còn đủ để giữ giá. Xem đóng cửa và phản ứng sau khi kiểm định lại vùng.",
+      "limitations": "Giá có thể xuyên vùng. Pivot chỉ dùng từ lúc xác nhận.",
+      "formula": "Engine gom pivot đã xác nhận, mở vùng theo ATR và giữ riêng cực trị 20/50 quan sát trước.",
+      "related_concepts": [
+        "BREAKOUT"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:BREAKOUT",
+      "module_id": "KB04",
+      "concept_id": "BREAKOUT",
+      "title_vi": "Phá vỡ vùng giá",
+      "title_en": "Breakout",
+      "aliases": [
+        "pha vo",
+        "pha can",
+        "false breakout",
+        "pha vo gia",
+        "vuot khang cu",
+        "pullback",
+        "vuot can",
+        "dong cua lai trong vung",
+        "dong cua lot lai"
+      ],
+      "definition": "Phá vỡ là giá ra ngoài vùng đã quan sát. Vượt trong phiên rồi đóng lại là bằng chứng khác với đóng ngoài vùng.",
+      "purpose": "Kiểm tra đóng cửa, mức tham gia và quan sát tiếp theo.",
+      "limitations": "Một lần vượt hoặc volume cao chưa xác nhận phá vỡ bền.",
+      "formula": "Engine so giá đóng với cực trị 20 quan sát trước và ghi nhận vượt trong phiên rồi quay vào.",
+      "related_concepts": [
+        "ZONES",
+        "VOLUME"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:SMA",
+      "module_id": "KB05",
+      "concept_id": "SMA",
+      "title_vi": "Trung bình động đơn giản",
+      "title_en": "Simple moving average",
+      "aliases": [
+        "sma20",
+        "sma50",
+        "sma200",
+        "trung binh don gian",
+        "20 gia dong",
+        "20 gia dong cua",
+        "cua so gia dong"
+      ],
+      "definition": "SMA là trung bình đều của giá đóng cửa trong cửa sổ.",
+      "purpose": "Làm mượt giá và theo dõi vị trí giá, độ dốc.",
+      "limitations": "Cửa sổ quan sát có thể dài hơn số phiên lịch khi có khoảng thiếu.",
+      "formula": "SMA(N) = tổng N giá đóng cửa chia N. Engine dùng 20/50/200 quan sát hợp lệ, yêu cầu đủ cửa sổ.",
+      "related_concepts": [
+        "EMA"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:EMA",
+      "module_id": "KB05",
+      "concept_id": "EMA",
+      "title_vi": "Trung bình động hàm mũ",
+      "title_en": "Exponential moving average",
+      "aliases": [
+        "trung binh ham mu",
+        "trung binh theo ham mu",
+        "duong trung binh luy thua"
+      ],
+      "definition": "EMA ưu tiên dữ liệu mới, thường phản ứng nhanh hơn SMA cùng kỳ.",
+      "purpose": "Làm mượt giá và xây dựng thành phần MACD.",
+      "limitations": "EMA nhạy hơn với nhiễu. Engine dùng EMA trong MACD, chưa công bố mọi kỳ EMA độc lập.",
+      "formula": "EMA mới = α × giá mới + (1−α) × EMA trước, α = 2/(N+1).",
+      "related_concepts": [
+        "SMA"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "COMPONENT",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:SAR",
+      "module_id": "KB05",
+      "concept_id": "SAR",
+      "title_vi": "Parabolic SAR",
+      "title_en": "Parabolic stop and reverse",
+      "aliases": [
+        "psar",
+        "parabolic sar"
+      ],
+      "definition": "SAR vẽ mức bám xu hướng từ điểm cực trị và hệ số gia tốc.",
+      "purpose": "Quan sát vị trí SAR so với giá.",
+      "limitations": "Vùng đi ngang có thể tạo nhiều đổi phía. Engine chưa tính SAR.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:MOMENTUM",
+      "module_id": "KB06",
+      "concept_id": "MOMENTUM",
+      "title_vi": "Động lượng",
+      "title_en": "Momentum",
+      "aliases": [
+        "dong luong",
+        "suc manh gia"
+      ],
+      "definition": "Động lượng mô tả độ mạnh hoặc tốc độ của dịch chuyển giá, tùy thước đo.",
+      "purpose": "Tách hướng giá khỏi mức mạnh yếu.",
+      "limitations": "Động lượng chậm đi có thể vẫn cùng hướng xu hướng.",
+      "related_concepts": [
+        "TREND"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:RSI",
+      "module_id": "KB06",
+      "concept_id": "RSI",
+      "title_vi": "Chỉ số sức mạnh tương đối",
+      "title_en": "Relative strength index",
+      "aliases": [
+        "rsi14",
+        "ris",
+        "qua ban",
+        "qua mua"
+      ],
+      "definition": "RSI biểu diễn tương quan mức tăng và giảm bình quân trên thang 0–100.",
+      "purpose": "Mô tả động lượng, thường tham chiếu 30 và 70.",
+      "limitations": "Vùng quá mua/quá bán có thể kéo dài và không xác nhận đảo chiều.",
+      "formula": "RSI=100−100/(1+RS), RS là tăng bình quân chia độ lớn giảm bình quân theo Wilder 14 thay đổi giá. Engine cần 15 giá, chuỗi phẳng cho 50.",
+      "related_concepts": [
+        "MACD",
+        "TREND"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:MACD",
+      "module_id": "KB06",
+      "concept_id": "MACD",
+      "title_vi": "MACD và histogram",
+      "title_en": "Moving average convergence divergence",
+      "aliases": [
+        "histogram",
+        "macd histogram",
+        "signal line",
+        "histogram duong",
+        "histogram am"
+      ],
+      "definition": "MACD là chênh lệch EMA nhanh và chậm. Histogram là khoảng cách có dấu giữa MACD và đường tín hiệu.",
+      "purpose": "Histogram dương co lại nghĩa là MACD còn trên signal nhưng khoảng cách giảm.",
+      "limitations": "MACD có thể được phân loại là xu hướng hoặc dùng đọc động lượng. Đơn vị giá, không phải thang 0–100. Histogram co lại một mình chưa xác nhận đảo chiều.",
+      "formula": "MACD=EMA12−EMA26, signal=EMA9 của MACD, histogram=MACD−signal. Engine cần 26 giá cho MACD, 34 cho histogram.",
+      "related_concepts": [
+        "RSI"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:STOCHASTIC",
+      "module_id": "KB06",
+      "concept_id": "STOCHASTIC",
+      "title_vi": "Chỉ báo Stochastic",
+      "title_en": "Stochastic oscillator",
+      "aliases": [
+        "stoch",
+        "phan tram k",
+        "stochastic k",
+        "phan tram k"
+      ],
+      "definition": "Stochastic đặt giá đóng cửa trong khoảng cao–thấp gần đây.",
+      "purpose": "Đọc vị trí đóng cửa trong biên giá.",
+      "limitations": "Cách làm mượt tùy biến thể. Engine chưa tính Stochastic.",
+      "formula": "%K=100×(Close−Low_N)/(High_N−Low_N) nếu biên dương.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:DIVERGENCE",
+      "module_id": "KB06",
+      "concept_id": "DIVERGENCE",
+      "title_vi": "Phân kỳ",
+      "title_en": "Divergence",
+      "aliases": [
+        "phan ki",
+        "phan ky am",
+        "phan ky duong",
+        "bearish divergence"
+      ],
+      "definition": "Phân kỳ là khi các đỉnh hoặc đáy tương ứng của giá và chỉ báo đi khác hướng. Đỉnh giá cao hơn với đỉnh chỉ báo thấp hơn là phân kỳ âm.",
+      "purpose": "Kiểm tra mức xác nhận giữa giá và động lượng hoặc volume tích lũy.",
+      "limitations": "Cần pivot đã xác nhận. Engine OBV divergence mang nhãn thử nghiệm và chỉ áp dụng cho OBV.",
+      "related_concepts": [
+        "REVERSAL"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EXPERIMENTAL_COMPONENT",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:VOLUME",
+      "module_id": "KB07",
+      "concept_id": "VOLUME",
+      "title_vi": "Khối lượng",
+      "title_en": "Volume",
+      "aliases": [
+        "khoi luong",
+        "muc tham gia",
+        "luong giao dich"
+      ],
+      "definition": "Khối lượng cho biết số đơn vị giao dịch trong phạm vi nguồn.",
+      "purpose": "Đọc mức tham gia cùng hướng và vị trí giá.",
+      "limitations": "Không xác định danh tính người mua hoặc hướng giá sắp tới.",
+      "related_concepts": [
+        "PRICE",
+        "BREAKOUT"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:RVOL",
+      "module_id": "KB07",
+      "concept_id": "RVOL",
+      "title_vi": "Khối lượng tương đối",
+      "title_en": "Relative volume",
+      "aliases": [
+        "rvol20",
+        "khoi luong tuong doi",
+        "vma20"
+      ],
+      "definition": "RVOL so khối lượng hiện tại với mức bình quân. Dưới 1 nghĩa là thấp hơn bình quân đã chọn.",
+      "purpose": "Đặt mức tham gia cạnh biên độ và hướng giá.",
+      "limitations": "Giữ khoảng thiếu, không gán volume 0. RVOL không xác định hướng.",
+      "formula": "V4.1 dùng volume hiện tại/VMA20 gồm chính quan sát hiện tại. Hàm nền có biến thể loại ngày hiện tại. Cần 20 volume hợp lệ và mẫu số dương.",
+      "related_concepts": [
+        "ATR",
+        "OBV"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:OBV",
+      "module_id": "KB07",
+      "concept_id": "OBV",
+      "title_vi": "Khối lượng tích lũy theo giá",
+      "title_en": "On-balance volume",
+      "aliases": [
+        "obbv",
+        "on balance volume",
+        "khoi luong tich luy"
+      ],
+      "definition": "OBV cộng volume khi đóng cửa tăng, trừ khi giảm và giữ nguyên khi giá không đổi.",
+      "purpose": "Đối chiếu tích lũy với hướng giá.",
+      "limitations": "OBV không đo dòng tiền thực, không nhận diện bên mua hoặc bán.",
+      "formula": "Engine bắt đầu từ 0 và cộng dồn volume theo dấu đổi close.",
+      "related_concepts": [
+        "PRICE",
+        "NOBV",
+        "RVOL"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:NOBV",
+      "module_id": "KB07",
+      "concept_id": "NOBV",
+      "title_vi": "OBV chuẩn hóa",
+      "title_en": "Normalized on-balance volume",
+      "aliases": [
+        "nobv20",
+        "obv chuan hoa",
+        "normalized obv"
+      ],
+      "definition": "NOBV20 lấy thay đổi OBV trong 20 bước chia tổng volume 20 quan sát cuối. OBV gốc là chuỗi cộng dồn.",
+      "purpose": "Giá trị dương nghiêng về volume đi cùng nhịp tăng, âm về nhịp giảm.",
+      "limitations": "Chỉ dùng quan sát hợp lệ theo thứ tự. Không đo tiền ròng hay nhận diện bên giao dịch.",
+      "formula": "(OBV_t−OBV_{t−20})/tổng 20 volume cuối, cần 21 mốc OBV và mẫu số dương. Thang [−1,1].",
+      "related_concepts": [
+        "OBV"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:ATR",
+      "module_id": "KB08",
+      "concept_id": "ATR",
+      "title_vi": "Biên độ thực trung bình",
+      "title_en": "Average true range",
+      "aliases": [
+        "atr14",
+        "atrp",
+        "at r",
+        "at rp",
+        "atr percent"
+      ],
+      "definition": "ATR đo độ lớn biến động. ATR% chuẩn hóa theo giá đóng cửa để so thang giá.",
+      "purpose": "Theo dõi biên độ cùng hướng giá và mức tham gia.",
+      "limitations": "ATR mang đơn vị giá, ATR% là phần trăm. Cả hai không chỉ hướng.",
+      "formula": "TR=max(High−Low, abs(High−Close trước), abs(Low−Close trước)). ATR14 làm mượt Wilder 14 TR. ATR%=100×ATR14/Close. Nếu thiếu close đầu chuỗi, TR đầu là High−Low.",
+      "related_concepts": [
+        "RVOL"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:BOLLINGER",
+      "module_id": "KB08",
+      "concept_id": "BOLLINGER",
+      "title_vi": "Dải Bollinger",
+      "title_en": "Bollinger Bands",
+      "aliases": [
+        "bbands",
+        "bollinger band",
+        "dai bollinger"
+      ],
+      "definition": "Dải Bollinger đặt đường giữa quanh trung bình và mở rộng hai phía theo độ lệch chuẩn.",
+      "purpose": "Quan sát biên độ co hoặc giãn.",
+      "limitations": "Chạm dải không tự xác nhận đảo chiều. Engine chưa tính dải Bollinger.",
+      "formula": "Dải thường là SMA ± k×độ lệch chuẩn cùng cửa sổ. Ghi rõ quy ước độ lệch chuẩn và tham số.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:VOLATILITY",
+      "module_id": "KB08",
+      "concept_id": "VOLATILITY",
+      "title_vi": "Biến động",
+      "title_en": "Volatility",
+      "aliases": [
+        "bien dong",
+        "bien do",
+        "rui ro gia"
+      ],
+      "definition": "Biến động mô tả độ lớn dịch chuyển, có thể đo theo biên giá hoặc phân tán lợi suất.",
+      "purpose": "Đặt biên độ cạnh khả năng chịu lỗ và thanh khoản.",
+      "limitations": "Biên độ thấp không loại trừ rủi ro khoảng trống giá và thiếu thanh khoản.",
+      "related_concepts": [
+        "RISK"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:CANDLE",
+      "module_id": "KB09",
+      "concept_id": "CANDLE",
+      "title_vi": "Nến Nhật và bối cảnh",
+      "title_en": "Japanese candlesticks",
+      "aliases": [
+        "nen nhat",
+        "candlestick",
+        "doji",
+        "hammer",
+        "nen bua",
+        "engulfing",
+        "pin bar",
+        "mau nen"
+      ],
+      "definition": "Nến biểu diễn OHLC. Thân thể hiện chênh mở–đóng, bóng thể hiện biên còn lại. Doji có thân rất nhỏ, nến búa thường có bóng dưới dài.",
+      "purpose": "Đọc hình nến cùng xu hướng trước, vùng giá và xác nhận sau đó.",
+      "limitations": "F0-Mentor hiển thị nến đã admit, chưa tự nhận diện mẫu nến.",
+      "related_concepts": [
+        "TREND"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:PATTERN",
+      "module_id": "KB10",
+      "concept_id": "PATTERN",
+      "title_vi": "Mẫu hình đồ thị",
+      "title_en": "Chart pattern",
+      "aliases": [
+        "mau hinh",
+        "vai dau vai",
+        "double top",
+        "hai dinh",
+        "tam giac"
+      ],
+      "definition": "Mẫu hình biểu diễn cấu trúc nhiều điểm giá. Ví dụ hai đỉnh xét các đỉnh gần nhau với một đáy xen giữa.",
+      "purpose": "Nêu tiêu chí xác nhận và điểm có thể bác bỏ. Với hai đỉnh, đáy xen giữa tạo mốc kiểm tra cấu trúc. Đóng dưới mốc là một căn cứ xác nhận, cần kiểm tiếp bối cảnh.",
+      "limitations": "Chọn mẫu sau khi biết kết quả dễ thiên lệch. Engine chưa tự phát hiện mẫu hình.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:FIBONACCI",
+      "module_id": "KB10",
+      "concept_id": "FIBONACCI",
+      "title_vi": "Fibonacci hồi quy",
+      "title_en": "Fibonacci retracement",
+      "aliases": [
+        "fibo",
+        "retracement"
+      ],
+      "definition": "Fibonacci hồi quy chia một nhịp giá theo tỷ lệ tham chiếu để quan sát vùng phản ứng.",
+      "purpose": "Xem thêm căn cứ quanh vùng, xác định hai đầu nhịp.",
+      "limitations": "Đổi điểm đầu cuối sẽ đổi mức giá. Engine chưa tự tính mức Fibonacci theo mã.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:ELLIOTT",
+      "module_id": "KB10",
+      "concept_id": "ELLIOTT",
+      "title_vi": "Sóng Elliott",
+      "title_en": "Elliott wave",
+      "aliases": [
+        "song elliott",
+        "ewt"
+      ],
+      "definition": "Sóng Elliott mô tả giá bằng các cấu trúc lồng nhau theo một cách đếm giả định.",
+      "purpose": "So các cách đếm và điều kiện khiến cách đếm mất hiệu lực.",
+      "limitations": "Có thể có nhiều cách đếm. Engine chưa đánh số sóng trên chart.",
+      "related_concepts": [],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:BREADTH",
+      "module_id": "KB11",
+      "concept_id": "BREADTH",
+      "title_vi": "Độ rộng thị trường",
+      "title_en": "Market breadth",
+      "aliases": [
+        "do rong",
+        "so ma tang giam",
+        "ty le ma tang"
+      ],
+      "definition": "Độ rộng đếm mức tham gia của nhiều cổ phiếu, ví dụ tỷ lệ mã tăng hoặc tỷ lệ trên SMA.",
+      "purpose": "Đọc mẫu số đủ điều kiện và mức lan tỏa ngoài nhóm vốn hóa lớn.",
+      "limitations": "Chỉ số có thể tăng trong khi độ rộng yếu. Loại mã thiếu quan sát theo đúng mẫu số.",
+      "formula": "Tỷ lệ = số mã thỏa điều kiện chia số mã đủ dữ liệu cho thước đo.",
+      "related_concepts": [
+        "INDEX"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:RELATIVE",
+      "module_id": "KB11",
+      "concept_id": "RELATIVE",
+      "title_vi": "Diễn biến giá tương đối",
+      "title_en": "Relative performance",
+      "aliases": [
+        "tuong doi",
+        "so voi vnindex",
+        "so voi thi truong",
+        "vuot chi so",
+        "relative return"
+      ],
+      "definition": "Diễn biến tương đối đặt thay đổi giá mã cạnh benchmark cùng cửa sổ.",
+      "purpose": "Tách hướng giá tuyệt đối khỏi mức vượt chuẩn.",
+      "limitations": "Một mã giảm vẫn có thể vượt benchmark giảm mạnh hơn. Price basis có thể khác.",
+      "formula": "Engine căn ngày quan sát chung rồi lấy % thay đổi giá mã trừ % thay đổi benchmark.",
+      "related_concepts": [
+        "RETURN"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:RETURN",
+      "module_id": "KB11",
+      "concept_id": "RETURN",
+      "title_vi": "Biến động giá tuyệt đối",
+      "title_en": "Absolute return",
+      "aliases": [
+        "loi suat tuyet doi",
+        "bien dong tuyet doi",
+        "muc tang giam gia"
+      ],
+      "definition": "Tỷ lệ biến động quan sát so giá cuối với giá đầu cùng chuỗi.",
+      "purpose": "Dùng cùng cửa sổ khi so benchmark.",
+      "limitations": "Chuỗi nghiên cứu không xác nhận lợi nhuận giao dịch sau phí.",
+      "formula": "100×(Close cuối/Close đầu−1) nếu giá đầu dương.",
+      "related_concepts": [
+        "RELATIVE"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Công thức và cửa sổ quan sát",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:ADJUSTED",
+      "module_id": "KB12",
+      "concept_id": "ADJUSTED",
+      "title_vi": "Giá điều chỉnh",
+      "title_en": "Adjusted price",
+      "aliases": [
+        "gia khop",
+        "co so gia",
+        "price basis"
+      ],
+      "definition": "Giá điều chỉnh biểu diễn chuỗi qua sự kiện quyền theo cơ sở nhất quán. Giá khớp phản ánh giao dịch quan sát được.",
+      "purpose": "Kiểm nguồn, vintage và đơn vị trước khi nối chuỗi.",
+      "limitations": "Chuỗi điều chỉnh chưa xác minh giá khớp lịch sử. Summary đang dùng có basis UNKNOWN.",
+      "related_concepts": [
+        "ACTIONS"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_SOURCE_CONTRACT",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SOURCE_CONTRACT",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:FRESHNESS",
+      "module_id": "KB12",
+      "concept_id": "FRESHNESS",
+      "title_vi": "Độ mới của dữ liệu",
+      "title_en": "Data freshness",
+      "aliases": [
+        "stale",
+        "ngay quan sat",
+        "du lieu cu",
+        "moc du lieu",
+        "ngay cap nhat",
+        "da cong bo",
+        "cong bo cua thi truong"
+      ],
+      "definition": "Ngày quan sát cuối của mã có thể sớm hơn phiên đánh giá và cutoff đã công bố.",
+      "purpose": "Phân biệt kết luận lịch sử và bằng chứng đúng phiên.",
+      "limitations": "Thiếu bar không chứng minh không giao dịch. Không dùng chỉ báo cũ như mới.",
+      "related_concepts": [
+        "EOD"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:EOD",
+      "module_id": "KB12",
+      "concept_id": "EOD",
+      "title_vi": "Phiên EOD và tick",
+      "title_en": "End of day versus real-time tick",
+      "aliases": [
+        "d1",
+        "tick",
+        "realtime",
+        "noi phien",
+        "cuoi ngay"
+      ],
+      "definition": "Tick là bản tin trong phiên, nến D1 dùng dữ liệu tổng hợp qua quy trình EOD.",
+      "purpose": "Tách thời điểm tick khỏi ngày chỉ báo D1.",
+      "limitations": "Tick mới không tạo nến D1. Cutoff chỉ tiến khi qua cổng publication.",
+      "related_concepts": [
+        "FRESHNESS"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_ENGINE",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "IMPLEMENTATION_REVIEW"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "SUPPORTED",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:RISK",
+      "module_id": "KB12",
+      "concept_id": "RISK",
+      "title_vi": "Rủi ro và kỳ vọng",
+      "title_en": "Investment risk",
+      "aliases": [
+        "rui ro",
+        "quan tri rui ro",
+        "quan ly rui ro",
+        "han che phuong phap",
+        "ky vong"
+      ],
+      "definition": "Rủi ro gồm dao động giá, thanh khoản, tập trung và cả thiếu dữ liệu.",
+      "purpose": "Xác định giới hạn và điều kiện làm giả thuyết sai.",
+      "limitations": "Một chỉ báo không bảo đảm kết quả tương lai.",
+      "related_concepts": [
+        "VOLATILITY"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    },
+    {
+      "knowledge_id": "KBV1:REVERSAL",
+      "module_id": "KB12",
+      "concept_id": "REVERSAL",
+      "title_vi": "Đảo chiều và bất định",
+      "title_en": "Trend reversal",
+      "aliases": [
+        "dao chieu",
+        "doi huong"
+      ],
+      "definition": "Đảo chiều là thay đổi có thể quan sát trong cấu trúc hướng giá.",
+      "purpose": "Tách cảnh báo sớm khỏi xác nhận thay đổi cấu trúc.",
+      "limitations": "Quá bán, phân kỳ và một nến đơn không đủ để xác nhận.",
+      "related_concepts": [
+        "DIVERGENCE"
+      ],
+      "source_references": [
+        {
+          "source_id": "F0_EDITORIAL",
+          "section": "Định nghĩa và phạm vi",
+          "basis": "PROJECT_AUTHORING"
+        }
+      ],
+      "source_type": "PROJECT_SYNTHESIS",
+      "review_status": "REVIEWED_V1",
+      "engine_capability": "EDUCATION_ONLY",
+      "verification_status": "REVIEWED_GENERAL",
+      "distribution_status": "PROJECT_ORIGINAL_DISTRIBUTABLE",
+      "external_processing": "LOCAL_ONLY"
+    }
+  ],
+  "relationships": [
+    {
+      "rule_id": "KBR1:1",
+      "concepts": [
+        "TREND",
+        "MOMENTUM"
+      ],
+      "conditions": "Khi đọc cùng khung thời gian",
+      "meaning": "Hướng xu hướng và mức mạnh yếu là hai mặt khác nhau.",
+      "evidence": "Cấu trúc giá và RSI hoặc MACD cùng phiên.",
+      "counterexample": "Xu hướng vẫn có thể tiếp diễn khi động lượng chậm lại.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:2",
+      "concepts": [
+        "PRICE",
+        "VOLUME"
+      ],
+      "conditions": "Khi đặt giá cạnh mức tham gia",
+      "meaning": "Khối lượng cho biết mức tham gia. Cần đọc cùng hướng và vị trí giá.",
+      "evidence": "OHLC và volume cùng phiên.",
+      "counterexample": "Khối lượng lớn xuất hiện được ở cả phiên tăng và giảm.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:3",
+      "concepts": [
+        "ATR",
+        "RVOL"
+      ],
+      "conditions": "Nếu biên độ cao đi kèm tham gia thấp",
+      "meaning": "Biên giá rộng có thể đi kèm volume dưới bình quân. Mức tham gia thấp làm yếu căn cứ xác nhận, còn biên độ không báo trước hướng giá.",
+      "evidence": "ATR%, RVOL và hướng đóng cửa cùng phiên.",
+      "counterexample": "RVOL thấp chưa đủ để tuyên bố phá vỡ thất bại.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:4",
+      "concepts": [
+        "RSI",
+        "MACD"
+      ],
+      "conditions": "Khi đối chiếu động lượng",
+      "meaning": "RSI đo tương quan nhịp tăng và giảm trên thang 0–100. MACD theo khoảng cách các EMA và có đơn vị giá. Hai chỉ báo có thể củng cố hoặc trái chiều.",
+      "evidence": "RSI và MACD/histogram cùng ngày.",
+      "counterexample": "Cả hai cùng dùng giá nên không phải bằng chứng độc lập.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:5",
+      "concepts": [
+        "RSI",
+        "TREND"
+      ],
+      "conditions": "Khi RSI vào vùng cực trị",
+      "meaning": "RSI thấp có thể đi cùng xu hướng giảm kéo dài. Kiểm tra cấu trúc trước khi đọc thành đảo chiều.",
+      "evidence": "RSI và cấu trúc giá cùng khung.",
+      "counterexample": "Trong xu hướng mạnh RSI có thể ở cực trị lâu.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:6",
+      "concepts": [
+        "OBV",
+        "PRICE"
+      ],
+      "conditions": "Khi so hướng tích lũy với giá",
+      "meaning": "OBV cộng hoặc trừ volume theo hướng close. Giá và OBV có thể đồng thuận hoặc trái chiều.",
+      "evidence": "OBV và close cùng cửa sổ.",
+      "counterexample": "OBV tăng khi giá đi ngang không chứng minh có nhà đầu tư gom hàng.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:7",
+      "concepts": [
+        "NOBV",
+        "OBV"
+      ],
+      "conditions": "Khi chuẩn hóa khối lượng tích lũy",
+      "meaning": "OBV là chuỗi cộng dồn. NOBV20 lấy thay đổi OBV chia volume 20 quan sát để đưa về thang −1 đến 1.",
+      "evidence": "21 mốc OBV và 20 volume, mẫu số dương.",
+      "counterexample": "NOBV20 vẫn không đo tiền.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:8",
+      "concepts": [
+        "ZONES",
+        "BREAKOUT"
+      ],
+      "conditions": "Khi giá chạm hoặc vượt vùng",
+      "meaning": "Đóng ngoài khác với vượt trong phiên rồi đóng trở lại. So với vùng đã biết trước.",
+      "evidence": "Biên vùng, đóng cửa và diễn biến sau đó.",
+      "counterexample": "Cú vượt đơn lẻ chưa xác nhận xu hướng mới.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:9",
+      "concepts": [
+        "BREAKOUT",
+        "VOLUME"
+      ],
+      "conditions": "Khi giá vượt vùng đã theo dõi",
+      "meaning": "Đóng cửa và volume tương đối giúp đánh giá xác nhận. Xem giá có giữ được ngoài vùng ở quan sát sau hay không.",
+      "evidence": "Vùng, đóng cửa và volume cùng phiên.",
+      "counterexample": "Volume cao hay thấp một mình không xác định phá vỡ bền hay thất bại.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:10",
+      "concepts": [
+        "DIVERGENCE",
+        "REVERSAL"
+      ],
+      "conditions": "Khi pivot đã xác nhận",
+      "meaning": "Phân kỳ cho thấy hai diễn biến chưa đồng thuận. Đảo chiều còn cần thay đổi cấu trúc giá.",
+      "evidence": "Pivot có ngày xác nhận, giá và chỉ báo căn thời gian.",
+      "counterexample": "Giá vẫn có thể theo xu hướng cũ sau phân kỳ.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:11",
+      "concepts": [
+        "INDEX",
+        "BREADTH"
+      ],
+      "conditions": "Khi đọc diễn biến thị trường",
+      "meaning": "Chỉ số có trọng số, độ rộng xem diễn biến lan sang bao nhiêu mã.",
+      "evidence": "Chỉ số, universe và mẫu số đủ điều kiện cùng phiên.",
+      "counterexample": "Chỉ số tăng khi độ rộng yếu là tình huống có thể xảy ra.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:12",
+      "concepts": [
+        "RELATIVE",
+        "RETURN"
+      ],
+      "conditions": "Khi so cùng thời gian",
+      "meaning": "Vượt benchmark là chênh lệch tương đối dương, kể cả khi mức tuyệt đối âm.",
+      "evidence": "Giá đầu/cuối hai chuỗi đã căn phiên.",
+      "counterexample": "Ví dụ giả định: mã giảm 2%, chỉ số giảm 5%, mã vượt 3 điểm phần trăm.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:13",
+      "concepts": [
+        "CANDLE",
+        "TREND"
+      ],
+      "conditions": "Khi đọc hình nến",
+      "meaning": "Hình nến giống nhau có thể mang ý nghĩa khác giữa xu hướng tăng, giảm và đi ngang.",
+      "evidence": "OHLC, xu hướng trước, vùng và phiên sau.",
+      "counterexample": "Một nến không xác nhận đảo chiều.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:14",
+      "concepts": [
+        "VOLATILITY",
+        "RISK"
+      ],
+      "conditions": "Khi đánh giá dao động",
+      "meaning": "Biên độ lớn có thể mở rộng khoảng dao động. Rủi ro còn gồm thanh khoản, gaps và quy mô vị thế.",
+      "evidence": "Biên độ, thanh khoản và sức chịu lỗ.",
+      "counterexample": "Biên độ thấp không đồng nghĩa rủi ro bằng không.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:15",
+      "concepts": [
+        "ADJUSTED",
+        "ACTIONS"
+      ],
+      "conditions": "Khi so qua ngày sự kiện",
+      "meaning": "Sự kiện quyền có thể dẫn đến lịch sử được tính lại. Cần cùng nguồn, cơ sở và vintage.",
+      "evidence": "Ngày sự kiện, hệ số và hai vintage có provenance.",
+      "counterexample": "Chênh lệch giá tự nó không chứng minh do sự kiện quyền.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:16",
+      "concepts": [
+        "FRESHNESS",
+        "EOD"
+      ],
+      "conditions": "Khi quan sát của mã cũ hơn ngày đánh giá",
+      "meaning": "Kết luận cho phiên mới cần EOD cùng phiên. Tick mới không làm mới chỉ báo của mã.",
+      "evidence": "Ngày quan sát, đánh giá và cutoff.",
+      "counterexample": "Mã thiếu phiên không mặc nhiên ngừng giao dịch.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:17",
+      "concepts": [
+        "SMA",
+        "EMA"
+      ],
+      "conditions": "Khi cùng số quan sát",
+      "meaning": "SMA cho mỗi quan sát cùng trọng số. EMA ưu tiên quan sát mới nên nhạy hơn với chuyển động và nhiễu.",
+      "evidence": "Cùng chuỗi và cửa sổ.",
+      "counterexample": "So độ nhạy với hai kỳ khác nhau dễ nhầm.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:18",
+      "concepts": [
+        "OBV",
+        "RVOL"
+      ],
+      "conditions": "Khi đọc khối lượng",
+      "meaning": "OBV cộng dồn theo dấu đổi close. RVOL so một quan sát với bình quân.",
+      "evidence": "Chuỗi giá và volume cùng phạm vi.",
+      "counterexample": "RVOL cao không đồng nghĩa OBV tăng.",
+      "limitations": "Diễn giải trong phạm vi và chất lượng bằng chứng."
+    },
+    {
+      "rule_id": "KBR1:19",
+      "concepts": [
+        "VOLATILITY",
+        "LIQUIDITY"
+      ],
+      "conditions": "Cùng phạm vi quan sát",
+      "meaning": "Biên độ giá và khả năng khớp đo hai thuộc tính khác nhau.",
+      "evidence": "Giá đóng, chỉ báo và điều kiện quan sát tương ứng.",
+      "counterexample": "Biên độ thấp vẫn có thể đi cùng sổ lệnh mỏng.",
+      "limitations": "Cần thêm bằng chứng và kiểm tra chất lượng dữ liệu."
+    },
+    {
+      "rule_id": "KBR1:20",
+      "concepts": [
+        "DIVERGENCE",
+        "BREAKOUT"
+      ],
+      "conditions": "Cùng phạm vi quan sát",
+      "meaning": "Phân kỳ là căn cứ kiểm tra độ bền của cú vượt qua vùng, cùng giá đóng và khối lượng.",
+      "evidence": "Giá đóng, chỉ báo và điều kiện quan sát tương ứng.",
+      "counterexample": "Giá có thể giữ ngoài vùng dù chỉ báo còn phân kỳ.",
+      "limitations": "Cần thêm bằng chứng và kiểm tra chất lượng dữ liệu."
+    }
+  ]
+}
