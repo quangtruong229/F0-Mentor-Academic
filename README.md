@@ -5,7 +5,7 @@
 **Bước 2.** Sao chép và chạy câu lệnh sau. Nếu máy thiếu Python 3.12, bộ cài hỏi bạn trước khi dùng winget.
 
 ```powershell
-& { $ErrorActionPreference='Stop'; $root=Join-Path $env:LOCALAPPDATA 'F0-Mentor-Academic'; [IO.Directory]::CreateDirectory($root) | Out-Null; $script=Join-Path $root 'bootstrap-8a59c7fed5b3.ps1'; $sha='8a59c7fed5b346a5426079bea1828c320e6af4ceda913e9bb3c4677f892259be'; if (!(Test-Path -LiteralPath $script -PathType Leaf)) { $part="$script.$([guid]::NewGuid().ToString('N')).part"; try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 45 -Uri 'https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-one-command-2026-12-01-v1/bootstrap_academic.ps1' -OutFile $part; if ((Get-FileHash -LiteralPath $part -Algorithm SHA256).Hash -ine $sha) { throw 'Bootstrap SHA-256 mismatch.' }; [IO.File]::Move($part,$script) } finally { if (Test-Path -LiteralPath $part -PathType Leaf) { Remove-Item -LiteralPath $part -Force } } }; if ((Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash -ine $sha) { throw 'Cached bootstrap SHA-256 mismatch. Rename the cached script and rerun.' }; Unblock-File -LiteralPath $script; & powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $script; if ($LASTEXITCODE -ne 0) { throw 'F0-Mentor setup did not complete. See the message above.' } }
+& { $ErrorActionPreference='Stop'; $root=Join-Path $env:LOCALAPPDATA 'F0-Mentor-Academic'; [IO.Directory]::CreateDirectory($root) | Out-Null; $script=Join-Path $root 'bootstrap-0d9a2e781d7d.ps1'; $sha='0d9a2e781d7d0911f5bec4fc236ee9baed466c1465367a731b56e504618de869'; if (!(Test-Path -LiteralPath $script -PathType Leaf)) { $part="$script.$([guid]::NewGuid().ToString('N')).part"; try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 45 -Uri 'https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-one-command-2026-12-01-v2/bootstrap_academic.ps1' -OutFile $part; if ((Get-FileHash -LiteralPath $part -Algorithm SHA256).Hash -ine $sha) { throw 'Bootstrap SHA-256 mismatch.' }; [IO.File]::Move($part,$script) } finally { if (Test-Path -LiteralPath $part -PathType Leaf) { Remove-Item -LiteralPath $part -Force } } }; if ((Get-FileHash -LiteralPath $script -Algorithm SHA256).Hash -ine $sha) { throw 'Cached bootstrap SHA-256 mismatch. Rename the cached script and rerun.' }; Unblock-File -LiteralPath $script; & powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $script; if ($LASTEXITCODE -ne 0) { throw 'F0-Mentor setup did not complete. See the message above.' } }
 ```
 
 **Bước 3.** Chờ ứng dụng tự mở trên trình duyệt. Giữ cửa sổ PowerShell mở trong khi sử dụng. Nhấn **Ctrl+C** để dừng ứng dụng.
@@ -22,7 +22,7 @@
 
 ## Tải ZIP hoặc mở lại
 
-1. [Tải F0-Mentor-Complete-Submission.zip](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-one-command-2026-12-01-v1/F0-Mentor-Complete-Submission.zip) và giải nén toàn bộ một lần.
+1. [Tải F0-Mentor-Complete-Submission.zip](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-one-command-2026-12-01-v2/F0-Mentor-Complete-Submission.zip) và giải nén toàn bộ một lần.
 2. Nhấp đúp **START_ACADEMIC.bat**. App dùng cổng localhost 8502 nếu trống và tự tìm cổng khác nếu cần.
 3. Lần sau, nhấp đúp **START_ACADEMIC.bat** trong thư mục đã giải nén hoặc chạy lại câu lệnh ở trên. Bộ cài tự tái sử dụng bản đúng checksum. Bản cài bằng PowerShell nằm dưới **%LOCALAPPDATA%\F0-Mentor-Academic**.
 4. Nếu thư viện thiếu, sai phiên bản hoặc không import được, nhấp đúp **INSTALL_REQUIREMENTS.bat**. Kết nối Internet nếu bộ cài cần tải gói. Bộ cài dùng phiên bản trong requirements.txt và kiểm lại bằng pip check và import smoke test.
@@ -37,4 +37,4 @@ Academic Full sử dụng snapshot **30/11/2026** gồm **412 mã, 545.387 nến
 
 Academic Synthetic dùng dữ liệu mô phỏng. Academic Online và Personal là các chế độ riêng có quyền truy cập và cấu hình riêng. Gemini tùy chọn trong Personal không nằm trong bộ cài Academic.
 
-[Release và các ZIP thành phần](https://github.com/quangtruong229/F0-Mentor-Academic/releases/tag/academic-one-command-2026-12-01-v1) · [SHA-256](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-one-command-2026-12-01-v1/SHA256SUMS.txt)
+[Release và các ZIP thành phần](https://github.com/quangtruong229/F0-Mentor-Academic/releases/tag/academic-one-command-2026-12-01-v2) · [SHA-256](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-one-command-2026-12-01-v2/SHA256SUMS.txt)

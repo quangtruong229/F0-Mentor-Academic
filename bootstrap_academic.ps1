@@ -2,18 +2,20 @@
 param([string]$InstallRoot = (Join-Path $env:LOCALAPPDATA 'F0-Mentor-Academic'))
 
 $ErrorActionPreference = 'Stop'
-$release = 'academic-one-command-2026-12-01-v1'
+$release = 'academic-one-command-2026-12-01-v2'
 $archiveUrl = "https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/$release/F0-Mentor-Complete-Submission.zip"
-$archiveSeal = '9666c451a7e1e2b7aabcbff7bc9e677133612e384b294ce6200cf277d461ad89'
-$listSeal = '8948663f7b56f1b4214c3aaa328e6456d26091014951c0e165afecff19447392'
+$archiveSeal = '0ae93e800035d0f03306b5bb90cd1e1dc3c59ce014f24c6df4646a65e05ea6b3'
+$listSeal = '0917b136200315b27614c8a4fd1fb868d6712bae51b0de91c64ef3dbfe9bef4c'
 
 function Test-Python312([string]$Path) {
     if (!$Path -or !(Test-Path -LiteralPath $Path -PathType Leaf)) { return $false }
+    $ErrorActionPreference = 'Continue'
     & $Path -I -B -c 'import sys; raise SystemExit(sys.version_info[:2] != (3,12))' 2>$null | Out-Null
     return $LASTEXITCODE -eq 0
 }
 
 function Find-Python312 {
+    $ErrorActionPreference = 'Continue'
     $candidates = @()
     foreach ($commandName in @('py.exe', 'python.exe')) {
         $command = Get-Command $commandName -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -41,6 +43,7 @@ function Find-Python312 {
     foreach ($base in @($env:LOCALAPPDATA, $env:ProgramFiles, [Environment]::GetEnvironmentVariable('ProgramFiles(x86)'))) {
         if ($base) { $candidates += Join-Path $base 'Programs\Python\Python312\python.exe' }
     }
+    if ($env:ProgramFiles) { $candidates += Join-Path $env:ProgramFiles 'Python312\python.exe' }
     foreach ($candidate in ($candidates | Select-Object -Unique)) {
         if (Test-Python312 $candidate) { return $candidate }
     }
