@@ -1,4 +1,14 @@
-# KHỞI CHẠY F0-MENTOR CHỈ VỚI MỘT CÂU LỆNH
+# F0-Mentor Academic Full
+
+**[⬇ Tải bộ F0-Mentor đầy đủ cho Windows · Complete Submission ZIP](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-one-command-2026-12-01-v2/F0-Mentor-Complete-Submission.zip)**
+
+Đây là gói chính, gồm mã nguồn, dữ liệu Academic và bộ kiểm chứng. Nhấp liên kết trên để tải trực tiếp ngay từ trang này.
+
+1. Cài **Python 3.12** nếu máy chưa có.
+2. Giải nén toàn bộ ZIP, rồi nhấp đúp **`START_ACADEMIC.bat`**.
+3. Chờ trình duyệt tự mở. Lần đầu cần Internet để cài thư viện. Sau khi cài xong, có thể chạy offline.
+
+## Khởi chạy F0-Mentor chỉ với một câu lệnh PowerShell
 
 **Bước 1.** Mở Windows PowerShell.
 
@@ -20,12 +30,12 @@
 - Dự trù **2 GiB** trống cho lần cài đầu, gồm tải, giải nén và cài thư viện. Bản cài mẫu gồm snapshot và venv chiếm khoảng **0,64 GiB** theo số đo trên máy Windows kiểm thử.
 - Internet cần để tải gói và cài hoặc sửa thư viện. Khi gói và thư viện đã đủ, Academic chạy offline. GitHub login, SSI API key, OAuth, Git, VS Code và Streamlit Community Cloud không cần cho Academic Offline.
 
-## Tải ZIP hoặc mở lại
+## Mở lại và sửa thư viện
 
-1. [Tải F0-Mentor-Complete-Submission.zip](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-one-command-2026-12-01-v2/F0-Mentor-Complete-Submission.zip) và giải nén toàn bộ một lần.
-2. Nhấp đúp **START_ACADEMIC.bat**. App dùng cổng localhost 8502 nếu trống và tự tìm cổng khác nếu cần.
-3. Lần sau, nhấp đúp **START_ACADEMIC.bat** trong thư mục đã giải nén hoặc chạy lại câu lệnh ở trên. Bộ cài tự tái sử dụng bản đúng checksum. Bản cài bằng PowerShell nằm dưới **%LOCALAPPDATA%\F0-Mentor-Academic**.
-4. Nếu thư viện thiếu, sai phiên bản hoặc không import được, nhấp đúp **INSTALL_REQUIREMENTS.bat**. Kết nối Internet nếu bộ cài cần tải gói. Bộ cài dùng phiên bản trong requirements.txt và kiểm lại bằng pip check và import smoke test.
+App dùng cổng localhost 8502 nếu trống và tự tìm cổng khác nếu cần.
+
+1. Nhấp đúp **START_ACADEMIC.bat** trong thư mục đã giải nén hoặc chạy lại câu lệnh ở trên. Bộ cài tự tái sử dụng bản đúng checksum. Bản cài bằng PowerShell nằm dưới **%LOCALAPPDATA%\F0-Mentor-Academic**.
+2. Nếu thư viện thiếu, sai phiên bản hoặc không import được, nhấp đúp **INSTALL_REQUIREMENTS.bat**. Kết nối Internet nếu bộ cài cần tải gói. Bộ cài dùng phiên bản trong requirements.txt và kiểm lại bằng pip check và import smoke test.
 
 ## Kiểm chứng tài chính
 
