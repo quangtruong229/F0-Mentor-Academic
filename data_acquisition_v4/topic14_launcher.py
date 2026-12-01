@@ -50,6 +50,8 @@ def run_live(symbols,seconds=120,*, stop=None, benchmarks=False, summary=False, 
 
 def request_price(symbol,snapshot):
     require_operations()
+    if os.getenv("F0_MENTOR_DISTRIBUTION") == "full-connected" and os.getenv("F0_MENTOR_STREAM_AVAILABLE") != "1":
+        return "SERVICE_UNAVAILABLE"
     from data_acquisition_v4 import campaign, topic14_automatic as eod, topic14_live as live, topic14_refinement as freeze
     from mvp import refined_store as store
 
@@ -100,6 +102,11 @@ def serve(with_live,benchmarks,headless,mode="academic",port=None):
 
 def request_eod():
     require_operations()
+    if os.getenv("F0_MENTOR_DISTRIBUTION") == "full-connected":
+        if os.getenv("F0_MENTOR_REST_AVAILABLE") != "1":
+            return "Chưa khai báo đủ thông tin SSI REST DATA."
+        if os.getenv("F0_EOD_LIVE_APPROVED") != "1":
+            return "EOD chưa được cấp quyền. Đặt F0_EOD_LIVE_APPROVED=1 trong tệp .env riêng và khởi động lại."
     from data_acquisition_v4 import campaign, topic14_refinement as freeze
 
     try:

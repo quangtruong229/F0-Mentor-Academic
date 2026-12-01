@@ -33,6 +33,11 @@ TERMINAL_STATES={"VALIDATED","STATUS_CONFLICT",*CONFIRMED_STOCK_STATES}
 
 ROUTINE_TASK="F0Mentor-STT14-EOD-V2"
 ROUTINE_POLICY="stt14-sequential-eod-v2"
+CONNECTED_TASK="F0Mentor-Full-Connected-EOD"
+
+
+def routine_task():
+    return CONNECTED_TASK if os.getenv("F0_MENTOR_DISTRIBUTION")=="full-connected" else ROUTINE_TASK
 
 
 def routine_principal():
@@ -55,11 +60,16 @@ def routine_approval_path():
     folder=ctypes.create_unicode_buffer(32768)
     if ctypes.windll.shell32.SHGetFolderPathW(None,28,None,0,folder)!=0:
         return None
-    path=Path(folder.value)/"F0-Mentor-EOD"/"EOD_ROUTINE_AUTHORIZATION.json"
+    connected=routine_task()==CONNECTED_TASK
+    directory=Path(folder.value)/"F0-Mentor-Full-Connected"/"config" if connected else Path(folder.value)/"F0-Mentor-EOD"
+    path=directory/"EOD_ROUTINE_AUTHORIZATION.json"
     if not path.is_file():
         return None
     check=freeze.v1.ROOT/"scripts"/"topic14_routine_lane.ps1"
-    result=subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File",str(check),"-Action","Verify"],
+    arguments=["powershell.exe","-NoProfile","-NonInteractive","-ExecutionPolicy","Bypass","-File",str(check),"-Action","Verify"]
+    if connected:
+        arguments.append("-FullConnected")
+    result=subprocess.run(arguments,
                           capture_output=True,timeout=20,check=False,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
     return path if result.returncode==0 else None
 
@@ -75,7 +85,7 @@ def live_authorization(snapshot, source, scope, audit_day, now):
         if path is None:
             return None
         approval=json.loads(path.read_bytes())
-        if (approval["enabled"] is not True or approval["task"]!=ROUTINE_TASK
+        if (approval["enabled"] is not True or approval["task"]!=routine_task()
                 or approval["policy"]!=ROUTINE_POLICY or approval["revision"]!=snapshot.version
                 or any(not isinstance(approval[key],str) or not approval[key].strip()
                        for key in ("approved_by","approval_id"))):
@@ -88,7 +98,7 @@ def live_authorization(snapshot, source, scope, audit_day, now):
             return None
     except (AttributeError,OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
         return None
-    return {"mode":"ROUTINE_SCHEDULED","approval_id":approval["approval_id"],"task":ROUTINE_TASK,
+    return {"mode":"ROUTINE_SCHEDULED","approval_id":approval["approval_id"],"task":routine_task(),
             "maintenance":approval.get("maintenance") is True}
 
 

@@ -214,6 +214,10 @@ def overview(snapshot, asof, mode):
     if asof>last_eod(snapshot):
         return None
     source="EOD_CONFIRMED" if asof>snapshot.cutoff else "HISTORICAL_SNAPSHOT"
+    if source=="HISTORICAL_SNAPSHOT" and os.getenv("F0_MENTOR_DISTRIBUTION")=="full-connected":
+        manifest=read_manifest(operational_files()[1])
+        if asof in manifest.get("published_sessions_imported",()):
+            source="EOD_CONFIRMED"
     if asof>snapshot.cutoff:
         with closing(legacy.optional_db(EOD)) as db:
             row=db.execute("SELECT json FROM market_records WHERE parent_version=? AND date=?",(snapshot.version,asof)).fetchone()

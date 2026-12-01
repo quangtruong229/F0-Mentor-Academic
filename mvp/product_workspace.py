@@ -2,6 +2,7 @@
 from datetime import date
 from html import escape
 from math import isfinite
+import os
 import sqlite3
 
 import streamlit as st
@@ -383,6 +384,8 @@ def price_refresh(column, packet, snapshot):
         request_price=request_quote
     else:
         allowed=operations_enabled()
+        if os.getenv("F0_MENTOR_DISTRIBUTION")=="full-connected":
+            allowed=allowed and os.getenv("F0_MENTOR_STREAM_AVAILABLE")=="1"
     if store.academic_mode() or not allowed or packet["as_of"] != store.last_eod(snapshot):
         return
     if column.button("Cập nhật giá", key="product_intraday_refresh", help="Lấy một bản tin mới rồi đóng kết nối"):
@@ -411,7 +414,7 @@ def realtime_view(packet, snapshot):
     current=packet["as_of"]==store.last_eod(snapshot)
     if not current:
         st.caption("Phiên lịch sử chỉ hiển thị quan sát EOD của ngày đã chọn.")
-        if store.full_mode():
+        if store.full_mode() or os.getenv("F0_MENTOR_DISTRIBUTION")=="full-connected":
             render_replay(packet["symbol"],store.LIVE)
         return
     st.caption(f"{state} · {label}")
@@ -455,6 +458,8 @@ def realtime_view(packet, snapshot):
         if state=="LIVE":
             st.write(narrate(build(tick,packet)))
         st.caption("Nguồn · SSI FastConnect V3. EOD dùng dữ liệu tổng hợp theo phiên.")
+    if os.getenv("F0_MENTOR_DISTRIBUTION")=="full-connected":
+        render_replay(packet["symbol"],store.LIVE)
 
 
 def stock_view(packet, snapshot, overlay, method):
