@@ -4,13 +4,25 @@ Gói chạy giao diện Personal trên máy của bạn. Snapshot đến 30/11/2
 
 ## Tải, cài và khai báo SSI
 
-1. Cài Python 3.12 64 bit. Lần đầu cần Internet để cài thư viện. Dự trù tối thiểu 3 GiB trống.
-2. Giải nén toàn bộ, ví dụ vào `C:\F0-Mentor\F0-Mentor-Full-Connected`. Nhấp đúp `START_FULL.bat` để cài thư viện, khởi tạo dữ liệu và mở Dashboard.
-3. Trong File Explorer, mở `%LOCALAPPDATA%\F0-Mentor-Full-Connected\config`. Sao chép `.env.example` từ gốc gói vào đó và đổi tên bản sao thành `.env`. Bật hiển thị phần mở rộng để tránh lưu thành `.env.txt`.
-4. Điền ConsumerID/ConsumerSecret cho **SSI REST DATA** vào `SSI_API_KEY` / `SSI_API_SECRET`. Điền cặp **WebSocket DATA** vào `SSI_WS_API_KEY` / `SSI_WS_API_SECRET`. Khi khai báo cả hai nhóm, runtime hiện yêu cầu ConsumerID WebSocket khác ConsumerID REST. Sản phẩm sử dụng quyền DATA và không sử dụng Trading API.
-5. Mở lại `START_FULL.bat`. Các cờ `external_env_loaded`, `rest_credentials_configured`, `websocket_credentials_configured` báo cấu hình đã đọc và đủ trường. Xác thực với SSI chỉ diễn ra khi bạn gửi yêu cầu. Nếu SSI từ chối, kiểm tra cặp khóa, quyền DATA của từng nhóm, hạn mức và cửa sổ phiên. Giữ khóa ngoài source, ZIP, ảnh và chat.
-6. Trong phiên HOSE đã xác minh, chọn mã và nhấn **Cập nhật giá**. LIVE đòi hỏi tick thật vừa nhận, đúng mã và đủ kiểm định. LAST_KNOWN giữ thời điểm gốc, UNAVAILABLE báo khi chưa có tick và Replay phát lại tick đã lưu. Giá đóng cửa EOD hiển thị riêng.
-7. Sau **16:00 ICT** trong phiên đã xác minh, đặt `F0_EOD_LIVE_APPROVED=1` trong `.env`, mở lại app rồi chọn **Yêu cầu cập nhật EOD**. Sau lượt chạy, kiểm trạng thái EOD. Dùng `0` và mở lại app để thu hồi quyền thủ công. Với ngày thiếu dữ liệu, app chờ đến khi đủ điều kiện công bố. Lịch hiện xác minh **năm 2026**. Năm khác cần lịch đã xác minh trước khi tác vụ theo phiên hoạt động.
+1. Tải và giải nén toàn bộ ZIP. Cài Python 3.12 64 bit nếu cần. Lần đầu cần Internet để cài thư viện. Dự trù 3 GiB trống.
+2. Nhấp đúp `CONFIGURE_SSI.bat`. Notepad mở đúng tệp. Thay các giá trị mẫu bằng khóa của bạn rồi nhấn **Ctrl+S**.
+3. Nhấp đúp `START_FULL.bat`. Nếu chưa có API, bỏ qua bước 2 và dùng Dashboard, Mentor offline và Replay.
+
+Trình cấu hình dùng `%LOCALAPPDATA%\F0-Mentor-Full-Connected\config\.env`, bên ngoài source. Nếu chỉ có `.env.txt` trong thư mục này, trình cấu hình sao chép sang tên đúng và giữ file gốc. Nếu đã có `.env`, trình cấu hình mở file đó và giữ nguyên nội dung. Nếu khóa được lưu ở chỗ khác, mở file cũ trên máy và chuyển bốn trường vào Notepad đang mở. Giữ khóa ngoài source, ZIP, ảnh và chat.
+
+```dotenv
+SSI_API_KEY=YOUR_REST_CONSUMER_ID
+SSI_API_SECRET=YOUR_REST_CONSUMER_SECRET
+SSI_WS_API_KEY=YOUR_WS_CONSUMER_ID
+SSI_WS_API_SECRET=YOUR_WS_CONSUMER_SECRET
+F0_EOD_LIVE_APPROVED=0
+```
+
+Điền cặp ConsumerID/ConsumerSecret cho REST DATA và cặp riêng cho WebSocket DATA. Nếu vừa sửa tệp, đóng và mở lại `START_FULL.bat`. `external_env_loaded` xác nhận đã đọc file, các cờ `*_credentials_configured` xác nhận đã điền đủ cặp khóa. SSI xác thực khi bạn gửi yêu cầu.
+
+Trong **Phân tích cổ phiếu → Giá trong phiên và nguồn**, app nêu lý do khi chưa có cấu hình, ngoài phiên hoặc SSI từ chối xác thực. Trong phiên HOSE hợp lệ, chọn mã và nhấn **Cập nhật giá**. LIVE yêu cầu tick thật mới nhận, đúng mã và đạt kiểm định. LAST_KNOWN giữ thời điểm gốc và Replay phát lại tick đã lưu.
+
+Sau **16:00 ICT** trong ngày giao dịch đã xác minh, đặt `F0_EOD_LIVE_APPROVED=1`, mở lại app rồi chọn **Yêu cầu cập nhật EOD**. Dùng `0` và mở lại app để thu hồi quyền thủ công. App chỉ công bố khi đạt điều kiện dữ liệu. Lịch trong gói đã được xác minh cho **năm 2026**.
 
 [SSI FastConnect V3 · Market Data](https://developers.ssi.com.vn/en/docs/faq/market-data) · [SSI WebSocket](https://developers.ssi.com.vn/en/docs/api-reference/connectWebSocket)
 

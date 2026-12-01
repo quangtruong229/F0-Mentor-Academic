@@ -3,7 +3,7 @@
 | Phiên bản | Dùng khi | Tải trực tiếp |
 |---|---|---|
 | **Academic Offline** | Xem và chấm đồ án ngay với snapshot, Mentor offline, giá đã lưu và Replay. | [Complete Submission ZIP](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/academic-one-command-2026-12-01-v2/F0-Mentor-Complete-Submission.zip) |
-| **Full Connected** | Chạy Personal tại máy bạn. Dùng khóa SSI FastConnect DATA riêng cho giá trong phiên, cập nhật EOD và lịch tùy chọn. | [Full Connected ZIP](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/full-connected-2026-12-01-v1/F0-Mentor-Full-Connected.zip) |
+| **Full Connected** | Chạy Personal tại máy bạn. Dùng khóa SSI FastConnect DATA riêng cho giá trong phiên, cập nhật EOD và lịch tùy chọn. | [Full Connected ZIP](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/full-connected-2026-12-01-v2/F0-Mentor-Full-Connected.zip) |
 
 ## Phiên bản 1 · Academic Offline
 
@@ -29,11 +29,11 @@
 
 ## Phiên bản 2 · Full Connected
 
-1. [Tải Full Connected ZIP](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/full-connected-2026-12-01-v1/F0-Mentor-Full-Connected.zip), giải nén toàn bộ và cài Python 3.12 nếu cần.
-2. Nhấp đúp `START_FULL.bat` để tạo môi trường và dữ liệu riêng. Dashboard, Mentor offline và Replay chạy được ngay với snapshot đến **30/11/2026**.
-3. Sao chép `.env.example` từ gốc gói vào `%LOCALAPPDATA%\F0-Mentor-Full-Connected\config`, đổi tên bản sao thành `.env` rồi điền các cặp SSI REST DATA và WebSocket DATA.
-4. Mở lại `START_FULL.bat` và xem trạng thái đã đọc cấu hình. Trong phiên hợp lệ, chọn mã rồi nhấn **Cập nhật giá**. Để yêu cầu EOD sau 16:00 ICT, cấp quyền trong tệp `.env` riêng rồi chọn **Yêu cầu cập nhật EOD**.
-5. Nếu thiếu thư viện, chạy `INSTALL_REQUIREMENTS.bat`. Khi SSI từ chối kết nối, kiểm tra cặp khóa, quyền DATA và lịch HOSE. Nguồn lịch trong bản này đã xác minh năm 2026.
+1. [Tải Full Connected ZIP](https://github.com/quangtruong229/F0-Mentor-Academic/releases/download/full-connected-2026-12-01-v2/F0-Mentor-Full-Connected.zip) và giải nén toàn bộ. Cài Python 3.12 nếu máy chưa có.
+2. Nhấp đúp `CONFIGURE_SSI.bat`. Notepad sẽ mở đúng tệp. Thay các giá trị mẫu bằng khóa của bạn rồi nhấn **Ctrl+S**.
+3. Nhấp đúp `START_FULL.bat`. Nếu chưa có khóa SSI, bạn vẫn có thể xem dữ liệu lịch sử, Mentor offline và Replay.
+
+Kiểm tra trạng thái kết nối trong **Phân tích cổ phiếu → Giá trong phiên và nguồn**. Bộ cài dùng lại thư viện đã cài đúng phiên bản. Tệp mẫu bên dưới chỉ chứa giá trị ví dụ. [Mẫu cấu hình SSI](delivery/windows/full-connected.env.example)
 
 [Hướng dẫn cấu hình SSI, chạy thủ công và lên lịch tùy chọn](delivery/windows/FULL_CONNECTED.md)
 

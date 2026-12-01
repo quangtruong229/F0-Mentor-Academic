@@ -72,38 +72,64 @@ def initialize(home, bundle_seed):
     return root, manifest
 
 
+def placeholder(value):
+    normalized = value.strip().upper()
+    return normalized.startswith(("YOUR_", "REPLACE_", "<")) or normalized in {
+        "CHANGEME", "CONSUMERID", "CONSUMERSECRET", "API_KEY", "API_SECRET"
+    }
+
+
+def credential_status(values, keys, file_status):
+    if file_status != "LOADED":
+        return file_status
+    entries = [(values.get(key) or "").strip() for key in keys]
+    if any(placeholder(value) for value in entries):
+        return "PLACEHOLDER"
+    return "CONFIGURED" if all(entries) else "MISSING_FIELDS"
+
+
 def configure(home):
     env_path = home / "config" / ".env"
     env_path.parent.mkdir(parents=True, exist_ok=True)
-    values = dotenv_values(env_path, interpolate=False, encoding="utf-8-sig") if env_path.is_file() else {}
-    if set(values).difference((*REST, *STREAM, *SETTINGS)):
-        raise ValueError("External .env contains unsupported variable names. Use the Full Connected example.")
+    values = {}
+    file_status = "MISSING_ENV"
+    if env_path.is_file():
+        try:
+            values = dotenv_values(env_path, interpolate=False, encoding="utf-8-sig")
+            file_status = "LOADED" if not set(values).difference((*REST, *STREAM, *SETTINGS)) else "INVALID_ENV"
+        except (OSError, UnicodeError):
+            file_status = "INVALID_ENV"
+    elif env_path.with_name(".env.txt").is_file():
+        file_status = "MISNAMED_ENV"
+    elif env_path.exists():
+        file_status = "INVALID_ENV"
     for key in tuple(os.environ):
         if key.upper().startswith(PREFIXES):
             os.environ.pop(key)
     os.environ.pop("PYTHONPATH", None)
     os.environ["PYTHONNOUSERSITE"] = "1"
-    for key, value in values.items():
-        if value is not None and not value.startswith("YOUR_"):
-            os.environ[key] = value
-        else:
-            os.environ[key] = ""
-    rest = all(os.environ.get(key, "").strip() for key in REST)
-    stream = all(os.environ.get(key, "").strip() for key in STREAM)
-    if stream and rest and os.environ[REST[0]] == os.environ[STREAM[0]]:
-        stream = False
+    rest_status = credential_status(values, REST, file_status)
+    stream_status = credential_status(values, STREAM, file_status)
+    if (rest_status == stream_status == "CONFIGURED"
+            and values[REST[0]].strip() == values[STREAM[0]].strip()):
+        stream_status = "DUPLICATE_REST_ID"
+    rest, stream = rest_status == "CONFIGURED", stream_status == "CONFIGURED"
+    if file_status == "LOADED":
+        os.environ.update({key: values[key] or "" for key in SETTINGS.intersection(values)})
     for enabled, keys in ((rest, REST), (stream, STREAM)):
-        if not enabled:
-            os.environ.update(dict.fromkeys(keys, ""))
+        os.environ.update({key: values[key].strip() if enabled else "" for key in keys})
     os.environ.setdefault("AI_MENTOR_ENABLED", "false")
     os.environ.setdefault("AI_EXTERNAL_DATA_ALLOWED", "false")
     os.environ.update(F0_MENTOR_MODE="personal", F0_MENTOR_DISTRIBUTION="full-connected",
-                      F0_MENTOR_ENV_FILE=str(env_path), F0_MENTOR_ENABLE_OPERATIONS="1" if rest or stream else "0",
+                      F0_MENTOR_ENV_FILE=str(env_path) if file_status == "LOADED" else "",
+                      F0_MENTOR_ENABLE_OPERATIONS="1" if rest or stream else "0",
+                      F0_MENTOR_ENV_STATUS=file_status, F0_MENTOR_REST_STATUS=rest_status,
+                      F0_MENTOR_STREAM_STATUS=stream_status,
                       F0_MENTOR_REST_AVAILABLE="1" if rest else "0",
                       F0_MENTOR_STREAM_AVAILABLE="1" if stream else "0",
                       F0_MENTOR_MENTOR_STATE=str(home / "mentor" / "gemini.sqlite3"),
                       F0_MENTOR_DATA_ROOT=str(home / "runtime"), F0_MENTOR_HISTORY_CACHE=str(home / "runtime/history"))
-    return env_path.is_file(), rest, stream
+    return file_status == "LOADED", rest, stream
 
 
 def open_when_ready(url):
@@ -148,11 +174,19 @@ def main():
         print(json.dumps({
             "external_env_loaded": loaded, "rest_credentials_configured": rest,
             "websocket_credentials_configured": stream, "manual_eod_approved": os.getenv("F0_EOD_LIVE_APPROVED") == "1",
+            "env_status": os.getenv("F0_MENTOR_ENV_STATUS"), "rest_status": os.getenv("F0_MENTOR_REST_STATUS"),
+            "websocket_status": os.getenv("F0_MENTOR_STREAM_STATUS"),
             "revision": snapshot.version, "symbols": len(snapshot.symbols), "base_cutoff": snapshot.cutoff,
             "published_cutoff": store.last_eod(snapshot),
         }), flush=True)
         if args.action == "check":
             return 0
+        if args.action == "app":
+            for label, available in (("REST DATA (EOD)", rest), ("WebSocket DATA (Realtime)", stream)):
+                if not available:
+                    print(f"Chua cau hinh SSI {label}. Chay CONFIGURE_SSI.bat, luu roi mo lai START_FULL.bat.")
+            if rest or stream:
+                print("Cau hinh da doc. SSI chi xac thuc khi gui yeu cau.")
         if args.action == "live":
             if not stream:
                 print("SSI WebSocket DATA is unavailable until both WebSocket credentials are configured.")

@@ -1,5 +1,9 @@
 @echo off
 setlocal DisableDelayedExpansion
+if not exist "%LOCALAPPDATA%\F0-Mentor-Full-Connected\config\.env" (
+    echo Chua co tep .env. Chay CONFIGURE_SSI.bat de khai bao SSI DATA.
+    echo Van co the mo Dashboard va xem du lieu lich su.
+)
 call "%~dp0INSTALL_REQUIREMENTS.bat" --called
 if errorlevel 1 exit /b 1
 pushd "%~dp0F0-Mentor-Final" || exit /b 1

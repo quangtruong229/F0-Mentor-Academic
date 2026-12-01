@@ -447,13 +447,37 @@ def realtime_view(packet, snapshot):
     elif state=="LAST_KNOWN":
         st.caption("Đang hiển thị bản tin đã lưu. Hiện chưa có kết nối hoặc bản tin mới đủ điều kiện LIVE.")
     with st.expander("Giá trong phiên và nguồn", expanded=False):
-        if packet["as_of"] != store.last_eod(snapshot):
-            st.caption("Bạn đang xem một phiên lịch sử.")
         outcome=messages.get(quote_key)
+        connected=os.getenv("F0_MENTOR_DISTRIBUTION")=="full-connected"
+        if connected:
+            config=os.getenv("F0_MENTOR_STREAM_STATUS")
+            if config!="CONFIGURED":
+                reasons={"MISNAMED_ENV":"Tìm thấy .env.txt. Trình cấu hình sẽ giữ bản gốc và khôi phục đúng tên.",
+                         "INVALID_ENV":"Tệp .env không đọc được hoặc có tên biến ngoài mẫu.",
+                         "PLACEHOLDER":"Cặp WebSocket DATA vẫn còn giá trị mẫu.",
+                         "MISSING_FIELDS":"Cần điền đủ ConsumerID và ConsumerSecret của WebSocket DATA.",
+                         "DUPLICATE_REST_ID":"ConsumerID WebSocket trùng REST DATA. Dùng cặp WebSocket được SSI cấp riêng."}
+                st.info("Chưa cấu hình SSI WebSocket DATA. "
+                        + reasons.get(config,"")
+                        + " Chạy CONFIGURE_SSI.bat, nhấn Ctrl+S rồi mở lại START_FULL.bat.")
+            elif (phase:=market_phase(now))!="trong phiên":
+                st.info(f"Đã đọc cấu hình SSI WebSocket DATA. Hiện {phase}. "
+                        "Cập nhật giá chỉ gửi yêu cầu trong phiên HOSE đã xác minh.")
         if outcome:
             labels={"TICK_PERSISTED":"Đã cập nhật giá.","OUTSIDE_MARKER_HOURS":"Ngoài giờ giao dịch.",
                     "OUTSIDE_MARKET_HOURS":"Ngoài giờ giao dịch.","NO_VERIFIED_TICK":"Chưa nhận được bản tin mới.",
                     "BUSY":"Đang có yêu cầu khác.","COOLDOWN":"Vui lòng chờ trước khi thử lại."}
+            if connected:
+                labels.update({
+                    "AUTH_REJECTED":"SSI từ chối xác thực. Kiểm tra ConsumerID và ConsumerSecret WebSocket DATA.",
+                    "AUTH_FAILED":"Không xác thực được với SSI. Kiểm tra cặp khóa và thử lại.",
+                    "ACCESS_DENIED":"SSI từ chối quyền. Kiểm tra quyền WebSocket DATA của tài khoản.",
+                    "AUTH_NETWORK_ERROR":"Không kết nối được tới dịch vụ xác thực SSI. Kiểm tra Internet rồi thử lại.",
+                    "RATE_LIMITED":"SSI đang giới hạn tần suất. Chờ trước khi thử lại.",
+                    "SERVER_REJECTED":"SSI từ chối yêu cầu. Kiểm tra trạng thái dịch vụ và quyền DATA.",
+                    "KEY_MATCHES_REST":"ConsumerID WebSocket trùng REST DATA. Dùng cặp WebSocket riêng.",
+                    "MISSING_WS_CREDENTIALS":"Chưa cấu hình SSI WebSocket DATA. Chạy CONFIGURE_SSI.bat.",
+                })
             st.caption(labels.get(outcome,"Nguồn dữ liệu tạm thời không khả dụng."))
         if state=="LIVE":
             st.write(narrate(build(tick,packet)))
